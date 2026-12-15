@@ -549,10 +549,8 @@ void mc_wait_for_trace() {
   char *v = getenv(ENV_VERBOSE);
   bool verbose = v ? v[0] == '1' : false;
   if (waitpid(trace_pid, &status, 0) == -1) {
-    if (verbose) {
-      fprintf(stderr, "Error waiting for trace process with pid `%lu` %s\n",
+    fprintf(stderr, "Error waiting for trace process with pid `%lu` %s\n",
               (uint64_t)trace_pid, strerror(errno));
-    }
   } else if (verbose) {
     // Check how the trace process exited
     if (WIFEXITED(status)) {
