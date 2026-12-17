@@ -1,4 +1,5 @@
 #include <stdbool.h>
+#include <unistd.h>
 #include "MCCommon.h"
 
 #define HL_CODE_ENTRY(id, code) code, // just want the code in the array
@@ -79,11 +80,19 @@ int printf_highlight(enum highlight_options style, const char *format, ...){
   va_start(args, format);
 
   if(style < 0 || style >= HL_COUNT) style = HL_NONE;
-  if(!is_redirect_stdout(false)) printf(highlight_codes[style]);
+  
+  // Only output the color if: we are in the terminal and the stdout is not redirected
+  bool use_color =  style != HL_NONE &&
+                    !is_redirect_stdout(false) &&
+                    isatty(STDOUT_FILENO);        // man isatty: test whether a file descriptor refers to a terminal
+  if(use_color) fputs(highlight_codes[style], stdout);
 
   int res = vmcprintf(format, args);
 
-  if(!is_redirect_stdout(false)) printf((style == HL_NONE)?"":"\033[0m");
+  if(use_color){
+    fputs("\033[0m", stdout);
+    mcflush(); // reset the color immediately
+  }
 
   va_end(args);
   return res;

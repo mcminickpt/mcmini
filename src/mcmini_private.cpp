@@ -67,6 +67,7 @@ static void printResults() {
     strncat(resultString, "      (NO FAILURE DETECTED)\n",
             sizeof(resultString) - 80);
   }
+  // TODO: Save a has_failure var so we can see whether to use green or none
   printf_highlight(HL_NONE, resultString);
   printf_highlight(HL_NONE, "Number of traces: %lu\n", traceId);
   printf_highlight(HL_NONE, "Total number of transitions: %lu\n", transitionId);
@@ -79,7 +80,7 @@ static void printResults() {
   }
   if ((int)traceId < programState->traceIdForPrintBacktrace() &&
       getenv(ENV_FIRST_DEADLOCK) == NULL) { // and no --first-deadlock
-    printf_highlight(HL_NONE, "*** NOTE: --trace (-t) requested up to trace %d,\n"
+    printf_highlight(HL_YELLOW, "*** NOTE: --trace (-t) requested up to trace %d,\n"
             "           but total number of traces was only %d.\n",
             programState->traceIdForPrintBacktrace(), traceId);
   }
@@ -605,7 +606,7 @@ mc_search_dpor_branch_with_thread(const tid_t backtrackThread)
   do {
     if (depth >= MC_STATE_CONFIG_MAX_TRANSITIONS_DEPTH_LIMIT_DEFAULT) {
       printResults();
-      printf_highlight(HL_NONE, 
+      printf_highlight(HL_YELLOW, 
         "*** Execution Limit Reached! ***\n\n"
         "McMini ran a trace with %lu transitions.  To increase this limit,\n"
         "modify MAX_TOTAL_TRANSITIONS_IN_PROGRAM in MCConstants.h and"
@@ -639,7 +640,7 @@ mc_search_dpor_branch_with_thread(const tid_t backtrackThread)
       if (programState->hasADataRaceWithNewTransition(
             nextTransitionForTid)) {
         if (!getenv(ENV_QUIET)) {
-          printf_highlight(HL_NONE, "*** DATA RACE DETECTED ***\n");
+          printf_highlight(HL_RED, "*** DATA RACE DETECTED ***\n");
           programState->printTransitionStack();
           programState->printNextTransitions();
           addResult("*** DATA RACE DETECTED"
@@ -705,7 +706,7 @@ mc_search_dpor_branch_with_thread(const tid_t backtrackThread)
       int verbose = v ? v[0] - '0' : 0;
 
       if (hasDeadlock) {
-        printf_highlight(HL_NONE, "TraceId %lu, *** DEADLOCK DETECTED ***\n", traceId);
+        printf_highlight(HL_RED, "TraceId %lu, *** DEADLOCK DETECTED ***\n", traceId);
         programState->printTransitionStack();
         programState->printNextTransitions();
         addResult("*** DEADLOCK DETECTED ***\n");
@@ -721,7 +722,7 @@ mc_search_dpor_branch_with_thread(const tid_t backtrackThread)
       }
 
       if (hasLivelock) {
-        printf_highlight(HL_NONE, "TraceId %lu, *** POTENTIAL LIVELOCK DETECTED ***\n", traceId);
+        printf_highlight(HL_RED, "TraceId %lu, *** POTENTIAL LIVELOCK DETECTED ***\n", traceId);
         programState->printNextTransitions();
         addResult("*** POTENTIAL LIVELOCK DETECTED ***\n");
         if (verbose) {
@@ -745,12 +746,12 @@ mc_search_dpor_branch_with_thread(const tid_t backtrackThread)
           programState->printThreadSchedule();
           break;
         case 2:
-          printf_highlight(HL_NONE, "TraceId: %d, *** NO FAILURE DETECTED ***\n", traceId);
+          printf_highlight(HL_GREEN, "TraceId: %d, *** NO FAILURE DETECTED ***\n", traceId);
           programState->printTransitionStack();
           programState->printNextTransitions();
           break;
         default:
-          printf_highlight(HL_NONE, "McMini: Internal error: verbose is %d\n", verbose);
+          printf_highlight(HL_DARKRED, "McMini: Internal error: verbose is %d\n", verbose);
           exit(1);
         }
       }
@@ -792,6 +793,8 @@ mc_register_main_thread()
   return newTid;
 }
 
+
+// TODO: printf with color on stderr.
 void
 mc_report_undefined_behavior(const char *msg)
 {
@@ -864,7 +867,7 @@ get_config_for_execution_environment()
     maxTotalDepth = strtoul(getenv(ENV_MAX_TRANSITIONS_TOTAL), nullptr, 10);
     if (maxTotalDepth >= limit) {
       maxTotalDepth = limit;
-      printf_highlight(HL_NONE, "\nWarning: Value of -M set to a default maximum of %d.\n"
+      printf_highlight(HL_YELLOW, "\nWarning: Value of -M set to a default maximum of %d.\n"
                "(further reduced by %d when using the -l flag)\n"
                "To increase this limit, modify\n"
                "MC_STATE_CONFIG_MAX_TRANSITIONS_DEPTH_LIMIT_DEFAULT in\n"

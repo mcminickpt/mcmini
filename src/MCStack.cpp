@@ -595,7 +595,7 @@ void
 MCStack::printLivelockResults(int livelockStartIdx, int cycleStartIdx[],
                                int numCycles) const
 {
-  printf_highlight(HL_NONE, "*** POTENTIAL LIVELOCK DETECTED ***\n");
+  printf_highlight(HL_RED, "*** POTENTIAL LIVELOCK DETECTED ***\n");
 
   printf_highlight(HL_NONE, "THREAD BACKTRACE\n");
   for (int i = 0; i <= livelockStartIdx; i++) {
@@ -1433,16 +1433,18 @@ MCStack::printNextTransitions() const
     // Print Enabled, Blocked, or MaxThreadDepth reached:
     if (this->getThreadDataForThread(i).getExecutionDepth() >=
         this->configuration.maxThreadExecutionDepth) {
-      printf_highlight(HL_NONE, " [ MaxThreadDepth reached (%d) ]\n",
+      printf_highlight(HL_YELLOW, " [ MaxThreadDepth reached (%d) ]\n",
                this->getConfiguration().maxThreadExecutionDepth);
     } else if (dynamic_cast<const MCThreadFinish *>(
                                 &this->getNextTransitionForThread(i))) {
-      printf_highlight(HL_NONE, " %s\n", "[ Done ]"); // Thread has transition 'exits'.
+      printf_highlight(HL_BLUE, " %s\n", "[ Done ]"); // Thread has transition 'exits'.
     } else {
-      printf_highlight(HL_NONE, " %s\n",
-               (this->transitionIsEnabled(this->getNextTransitionForThread(i))
-                    ? "[ Enabled ]"
-                    : "[ Blocked ]"));
+
+      if(this->transitionIsEnabled(this->getNextTransitionForThread(i))){
+        printf_highlight(HL_GREEN, " %s\n", "[ Enabled ]");
+      }else{
+        printf_highlight(HL_RED, " %s\n", "[ Blocked ]");
+      }
     }
   }
   printf_highlight(HL_NONE, "END\n");

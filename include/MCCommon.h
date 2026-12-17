@@ -5,12 +5,20 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#define HIGHLIGHT_LIST(X)          \
-  X(HL_NONE,   "")                 \
-  X(HL_RED,    "\033[31m")         \
-  X(HL_GREEN,  "\033[32m")         \
-  X(HL_YELLOW, "\033[33m")         \
-  X(HL_BLUE,   "\033[34m")
+// None: normal output
+// Red: program error
+// Dark red: mcmini error
+// Green: success / common sense use case
+// Yellow: warning
+// blue: whatever else needs to be highlighted but can't find a color (e.g. [ Done ] )
+
+#define HIGHLIGHT_LIST(X)            \
+  X(HL_NONE,     "")                 \
+  X(HL_RED,      "\033[31m")         \
+  X(HL_DARKRED,  "\033[38;5;88m")    \
+  X(HL_GREEN,    "\033[32m")         \
+  X(HL_YELLOW,   "\033[33m")         \
+  X(HL_BLUE,     "\033[34m")
 
 
 
