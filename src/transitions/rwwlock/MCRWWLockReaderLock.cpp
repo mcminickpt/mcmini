@@ -118,7 +118,7 @@ MCRWWLockReaderLock::toUniqueRep() const
 void
 MCRWWLockReaderLock::print() const
 {
-  mcprintf("thread %lu: pthread_rwwlock_rdlock(rwwl:%u) (lock)\n",
+  printf_highlight(HL_NONE, "thread %lu: pthread_rwwlock_rdlock(rwwl:%u) (lock)\n",
            this->thread->tid,
            countVisibleObjectsOfType(this->rwwlock->getObjectId()));
 }

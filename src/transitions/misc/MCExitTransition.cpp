@@ -1,5 +1,5 @@
 #include "transitions/misc/MCExitTransition.h"
-#include "mcmini_private.h"  /* For mcprintf() */
+#include "mcmini_private.h"  /* For printf_highlight(HL_NONE, ) */
 
 MCTransition *
 MCReadExitTransition(const MCSharedTransition *shmTransition,
@@ -56,7 +56,7 @@ MCExitTransition::toUniqueRep() const
 void
 MCExitTransition::print() const
 {
-  mcprintf("thread %lu: exit(%u)\n", this->thread->tid, this->exitCode);
+  printf_highlight(HL_NONE, "thread %lu: exit(%u)\n", this->thread->tid, this->exitCode);
 }
 
 bool

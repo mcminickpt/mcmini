@@ -84,7 +84,7 @@ MCBarrierEnqueue::toUniqueRep() const
 void
 MCBarrierEnqueue::print() const
 {
-  mcprintf("thread %lu: pthread_barrier_wait(barr:%u) (enqueue)\n",
+  printf_highlight(HL_NONE, "thread %lu: pthread_barrier_wait(barr:%u) (enqueue)\n",
            this->thread->tid,
            countVisibleObjectsOfType(this->barrier->getObjectId()));
 }

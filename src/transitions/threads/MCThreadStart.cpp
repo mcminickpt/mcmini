@@ -1,5 +1,5 @@
 #include "transitions/threads/MCThreadStart.h"
-#include "mcmini_private.h"  /* For mcprintf() */
+#include "mcmini_private.h"  /* For printf_highlight(HL_NONE, ) */
 
 MCTransition *
 MCReadThreadStart(const MCSharedTransition *shmTransition,
@@ -79,7 +79,7 @@ MCThreadStart::toUniqueRep() const
 void
 MCThreadStart::print() const
 {
-  mcprintf("thread %lu: starts\n", this->thread->tid);
+  printf_highlight(HL_NONE, "thread %lu: starts\n", this->thread->tid);
 }
 
 bool

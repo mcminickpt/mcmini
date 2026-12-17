@@ -1,5 +1,5 @@
 #include "transitions/misc/MCGlobalVariableWrite.h"
-#include "mcmini_private.h"  /* For mcprintf() */
+#include "mcmini_private.h"  /* For printf_highlight(HL_NONE, ) */
 
 MCTransition *
 MCReadGlobalWrite(const MCSharedTransition *shmTransition,
@@ -98,6 +98,6 @@ MCGlobalVariableWrite::toUniqueRep() const
 void
 MCGlobalVariableWrite::print() const
 {
-  mcprintf("thread %lu: WRITE (%s = %lu)\n", this->thread->tid,
+  printf_highlight(HL_NONE, "thread %lu: WRITE (%s = %lu)\n", this->thread->tid,
            this->global->varName, this->writeValue);
 }

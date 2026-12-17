@@ -1,6 +1,6 @@
 #include "transitions/misc/MCGlobalVariableRead.h"
 #include "transitions/misc/MCGlobalVariableWrite.h"
-#include "mcmini_private.h"  /* For mcprintf() */
+#include "mcmini_private.h"  /* For printf_highlight(HL_NONE, ) */
 
 MCTransition *
 MCReadGlobalRead(const MCSharedTransition *shmTransition,
@@ -88,6 +88,6 @@ MCGlobalVariableRead::toUniqueRep() const
 void
 MCGlobalVariableRead::print() const
 {
-  mcprintf("thread %lu: READ (%s) [val=%lu]\n", this->thread->tid,
+  printf_highlight(HL_NONE, "thread %lu: READ (%s) [val=%lu]\n", this->thread->tid,
            this->global->varName, this->global->val);
 }

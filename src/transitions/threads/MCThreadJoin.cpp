@@ -1,5 +1,5 @@
 #include "transitions/threads/MCThreadJoin.h"
-#include "mcmini_private.h"  /* For mcprintf() */
+#include "mcmini_private.h"  /* For printf_highlight(HL_NONE, ) */
 
 MCTransition *
 MCReadThreadJoin(const MCSharedTransition *shmTransition,
@@ -127,6 +127,6 @@ MCThreadJoin::toUniqueRep() const
 void
 MCThreadJoin::print() const
 {
-  mcprintf("thread %lu: pthread_join(thr:%lu, _)\n", this->thread->tid,
+  printf_highlight(HL_NONE, "thread %lu: pthread_join(thr:%lu, _)\n", this->thread->tid,
            this->target->tid);
 }

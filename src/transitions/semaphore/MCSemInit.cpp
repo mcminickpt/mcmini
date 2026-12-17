@@ -81,7 +81,7 @@ MCSemInit::toUniqueRep() const
 void
 MCSemInit::print() const
 {
-  mcprintf("thread %lu: sem_init(sem:%u, 0, %u)\n", this->thread->tid,
+  printf_highlight(HL_NONE, "thread %lu: sem_init(sem:%u, 0, %u)\n", this->thread->tid,
            countVisibleObjectsOfType(this->sem->getObjectId()),
            this->sem->getCount());
 }
