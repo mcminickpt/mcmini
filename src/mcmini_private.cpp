@@ -301,7 +301,7 @@ mc_explore_branch(int curBranchPoint)
 
   traceId++;
   if (false && traceId >= 1 && getenv(ENV_PRINT_AT_TRACE_SEQ) != NULL) {
-    printf_highlight(HL_NONE, "*** Trace sequence ('-t', --trace') requested.\n"
+    printf_highlight(HL_DARKRED, "*** Trace sequence ('-t', --trace') requested.\n"
              "*** for more than one traceId: -t<X> -t'<traceSeq>' for X>0\n"
              "*** McMini cannot yet handle this situation.  Exiting now.\n");
     mc_exit(EXIT_FAILURE);

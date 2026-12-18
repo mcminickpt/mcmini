@@ -45,7 +45,7 @@ static void trace_string_to_int_array(char *str, int *traceArray,
   unsigned int traceArrayIdx = 0;
   while (1) {
     if (!isdigit(*str) && *str != ' ' && *str != '\0') {
-      printf_highlight(HL_NONE, "\n*** Input traceSeq contains delimiter"
+      printf_highlight(HL_DARKRED, "\n*** Input traceSeq contains delimiter"
                " not in ',' or ' ': %c\n\n", *str);
       mc_stop_model_checking(EXIT_FAILURE);
     }
@@ -60,7 +60,7 @@ static void trace_string_to_int_array(char *str, int *traceArray,
 
     traceArray[traceArrayIdx++] = num;
     if (traceArrayIdx >= traceArrayLen) {
-      printf_highlight(HL_NONE, "\n*** traceSeq string too long;"
+      printf_highlight(HL_YELLOW, "\n*** traceSeq string too long;"
                " Raise size of 'traceSeq' array\n\n");
       mc_stop_model_checking(EXIT_FAILURE);
     }

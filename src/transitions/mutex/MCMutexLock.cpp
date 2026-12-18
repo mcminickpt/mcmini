@@ -62,7 +62,7 @@ MCReadMutexLock(const MCSharedTransition *shmTransition,
       { .iov_base = &local_mut, .iov_len = sizeof(mutex_initializer) };
     process_vm_readv(trace_pid, &iov_local_mut, 1, &iov_remote_mut, 1, 0);
     if (memcmp(&local_mut, &mutex_initializer, sizeof(mutex_initializer)) != 0){
-      printf_highlight(HL_NONE, "\n*** ERROR (pthread_mutex_lock/traceId: %d): The mutex was\n"
+      printf_highlight(HL_DARKRED, "\n*** ERROR (pthread_mutex_lock/traceId: %d): The mutex was\n"
                "***     never initialized.\n"
                "***   Use pthread_mutex_init() or PTHREAD_MUTEX_INITIALIZER.\n"
                "***   Additional McMini traces will not work with this bug.\n"

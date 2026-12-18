@@ -53,7 +53,7 @@ MCReadRWLockReaderLock(const MCSharedTransition *shmTransition,
     process_vm_readv(trace_pid, &iov_local_rwlock, 1, &iov_remote_rwlock, 1, 0);
     if (memcmp(&local_rwlock,
                &rwlock_initializer, sizeof(rwlock_initializer)) != 0) {
-      printf_highlight(HL_NONE, "\n*** ERROR (pthread_rwlock_rdlock/traceId: %d): The rwlock\n"
+      printf_highlight(HL_DARKRED, "\n*** ERROR (pthread_rwlock_rdlock/traceId: %d): The rwlock\n"
                "***     was never initialized.\n"
                "***   Use pthread_rwloc_init() or PTHREAD_RWLOCK_INITIALIZER.\n"
                "***   Additional McMini traces will not work with this bug.\n"

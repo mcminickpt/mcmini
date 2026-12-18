@@ -84,7 +84,7 @@ MCReadCondInit(const MCSharedTransition *shmTransition, void *shmData,
       { .iov_base = &local_cond, .iov_len = sizeof(cond_initializer) };
     process_vm_readv(trace_pid, &iov_local_cond, 1, &iov_remote_cond, 1, 0);
     if (memcmp(&local_cond, &cond_initializer, sizeof(cond_initializer)) != 0) {
-      printf_highlight(HL_NONE, "\n*** ERROR (pthread_cond_init/traceId: %d): The cond var\n"
+      printf_highlight(HL_DARKRED, "\n*** ERROR (pthread_cond_init/traceId: %d): The cond var\n"
                "***     was never initialized.\n"
                "***   Use pthread_cond_init() or PTHREAD_COND_INITIALIZER.\n"
                "***   Additional McMini traces will not work with this bug.\n"
