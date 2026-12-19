@@ -95,7 +95,7 @@ MCBarrierWait::toUniqueRep() const
 void
 MCBarrierWait::print() const
 {
-  mcprintf("thread %lu: pthread_barrier_wait(barr:%u)\n",
+  printf_highlight(HL_NONE, "thread %lu: pthread_barrier_wait(barr:%u)\n",
            this->thread->tid,
            countVisibleObjectsOfType(this->barrier->getObjectId()));
 }

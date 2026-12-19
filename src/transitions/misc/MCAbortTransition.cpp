@@ -1,5 +1,5 @@
 #include "transitions/misc/MCAbortTransition.h"
-#include "mcmini_private.h"  /* For mcprintf() */
+#include "mcmini_private.h"  /* For printf_highlight(HL_NONE, ) */
 
 MCTransition *
 MCReadAbortTransition(const MCSharedTransition *shmTransition,
@@ -58,7 +58,7 @@ MCAbortTransition::toUniqueRep() const
 void
 MCAbortTransition::print() const
 {
-  mcprintf("thread %lu: abort()\n", this->thread->tid);
+  printf_highlight(HL_NONE, "thread %lu: abort()\n", this->thread->tid);
 }
 
 bool

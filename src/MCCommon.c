@@ -1,5 +1,12 @@
 #include <stdbool.h>
+#include <unistd.h>
 #include "MCCommon.h"
+
+#define HL_CODE_ENTRY(id, code) code, // just want the code in the array
+static const char *const highlight_codes[] = {
+  HIGHLIGHT_LIST(HL_CODE_ENTRY)
+};
+#undef HL_CODE_ENTRY
 
 /* We want to allow GDB to temporarily set mcprintf_redirect to true,
  * so that mcprintf() does not immediately print to stdout.
@@ -32,10 +39,8 @@ bool is_redirect_stdout(bool strip_newline) {
 }
 
 int
-mcprintf(const char *format, ...)
+vmcprintf(const char *format, va_list args)
 {
-  va_list args;
-  va_start(args, format);
   int ret = -1;
   if (! is_redirect_stdout(false)) {
     ret = vprintf(format, args);
@@ -56,8 +61,41 @@ mcprintf(const char *format, ...)
       }
     }
   }
+  return ret;
+}
+
+// this should no longer be used
+int
+mcprintf(const char *format, ...)
+{
+  va_list args;
+  va_start(args, format);
+  int ret = vmcprintf(format, args);
   va_end(args);
   return ret;
+}
+
+int printf_highlight(enum highlight_options style, const char *format, ...){
+  va_list args;
+  va_start(args, format);
+
+  if(style < 0 || style >= HL_COUNT) style = HL_NONE;
+  
+  // Only output the color if: we are in the terminal and the stdout is not redirected
+  bool use_color =  style != HL_NONE &&
+                    !is_redirect_stdout(false) &&
+                    isatty(STDOUT_FILENO);        // man isatty: test whether a file descriptor refers to a terminal
+  if(use_color) fputs(highlight_codes[style], stdout);
+
+  int res = vmcprintf(format, args);
+
+  if(use_color){
+    fputs("\033[0m", stdout);
+    mcflush(); // reset the color immediately
+  }
+
+  va_end(args);
+  return res;
 }
 
 void

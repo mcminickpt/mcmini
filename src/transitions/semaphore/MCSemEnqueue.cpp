@@ -102,7 +102,7 @@ MCSemEnqueue::toUniqueRep() const
 void
 MCSemEnqueue::print() const
 {
-  mcprintf("thread %lu: sem_wait(sem:%u) (awake -> asleep)\n",
+  printf_highlight(HL_NONE, "thread %lu: sem_wait(sem:%u) (awake -> asleep)\n",
            this->thread->tid,
            countVisibleObjectsOfType(this->sem->getObjectId()));
 }

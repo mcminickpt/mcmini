@@ -80,7 +80,7 @@ MCReadCondEnqueue(const MCSharedTransition *shmTransition,
       { .iov_base = &local_cond, .iov_len = sizeof(cond_initializer) };
     process_vm_readv(trace_pid, &iov_local_cond, 1, &iov_remote_cond, 1, 0);
     if (memcmp(&local_cond, &cond_initializer, sizeof(cond_initializer)) != 0) {
-      mcprintf("\n*** ERROR (pthread_cond_wait/traceId: %d): The cond var\n"
+      printf_highlight(HL_DARKRED, "\n*** ERROR (pthread_cond_wait/traceId: %d): The cond var\n"
                "***     was never initialized.\n"
                "***   Use pthread_cond_init() or PTHREAD_COND_INITIALIZER.\n"
                "***   Additional McMini traces will not work with this bug.\n"
@@ -242,7 +242,7 @@ MCCondEnqueue::toUniqueRep() const
 void
 MCCondEnqueue::print() const
 {
-  mcprintf("thread %lu: pthread_cond_wait(cond:%u, mut:%u) (awake -> asleep)\n",
+  printf_highlight(HL_NONE, "thread %lu: pthread_cond_wait(cond:%u, mut:%u) (awake -> asleep)\n",
            this->thread->tid,
            countVisibleObjectsOfType(this->conditionVariable->getObjectId()),
            countVisibleObjectsOfType(this->mutex->getObjectId()));

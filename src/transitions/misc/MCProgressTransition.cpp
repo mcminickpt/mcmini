@@ -58,5 +58,5 @@ MCProgressTransition::toUniqueRep() const
 void
 MCProgressTransition::print() const
 {
-  mcprintf("thread %lu: PROGRESS\n", thread->tid);
+  printf_highlight(HL_NONE, "thread %lu: PROGRESS\n", thread->tid);
 }

@@ -88,7 +88,7 @@ MCBarrierInit::toUniqueRep() const
 void
 MCBarrierInit::print() const
 {
-  mcprintf("thread %lu: pthread_barrier_init(barr:%u, _, %u)\n",
+  printf_highlight(HL_NONE, "thread %lu: pthread_barrier_init(barr:%u, _, %u)\n",
            this->thread->tid,
            countVisibleObjectsOfType(this->barrier->getObjectId()),
            this->barrier->getCount());

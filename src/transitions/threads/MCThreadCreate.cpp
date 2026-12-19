@@ -1,5 +1,5 @@
 #include "transitions/threads/MCThreadCreate.h"
-#include "mcmini_private.h"  /* For mcprintf() */
+#include "mcmini_private.h"  /* For printf_highlight(HL_NONE, ) */
 
 MCTransition *
 MCReadThreadCreate(const MCSharedTransition *shmTransition,
@@ -107,6 +107,6 @@ MCThreadCreate::toUniqueRep() const
 void
 MCThreadCreate::print() const
 {
-  mcprintf("thread %lu: pthread_create(thr:%lu, _, _, _)\n", this->thread->tid,
+  printf_highlight(HL_NONE, "thread %lu: pthread_create(thr:%lu, _, _, _)\n", this->thread->tid,
            this->target->tid);
 }

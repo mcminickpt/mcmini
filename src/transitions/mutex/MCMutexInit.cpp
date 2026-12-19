@@ -98,7 +98,7 @@ MCMutexInit::toUniqueRep() const
 void
 MCMutexInit::print() const
 {
-  mcprintf("thread %lu: pthread_mutex_init(mut:%u, _)\n",
+  printf_highlight(HL_NONE, "thread %lu: pthread_mutex_init(mut:%u, _)\n",
            this->thread->tid,
            countVisibleObjectsOfType(this->mutex->getObjectId()));
 }

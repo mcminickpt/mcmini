@@ -86,6 +86,6 @@ MCSemPost::toUniqueRep() const
 void
 MCSemPost::print() const
 {
-  mcprintf("thread %lu: sem_post(sem:%u)\n", this->thread->tid,
+  printf_highlight(HL_NONE, "thread %lu: sem_post(sem:%u)\n", this->thread->tid,
            countVisibleObjectsOfType(this->sem->getObjectId()));
 }

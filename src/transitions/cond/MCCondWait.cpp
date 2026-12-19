@@ -155,7 +155,7 @@ MCCondWait::toUniqueRep() const
 void
 MCCondWait::print() const
 {
-  mcprintf("thread %lu: pthread_cond_wait(cond:%u, mut:%u) (asleep -> awake)\n",
+  printf_highlight(HL_NONE, "thread %lu: pthread_cond_wait(cond:%u, mut:%u) (asleep -> awake)\n",
            this->thread->tid,
            countVisibleObjectsOfType(this->conditionVariable->getObjectId()),
            countVisibleObjectsOfType(this->conditionVariable->mutex->

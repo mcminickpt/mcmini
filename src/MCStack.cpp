@@ -45,7 +45,7 @@ static void trace_string_to_int_array(char *str, int *traceArray,
   unsigned int traceArrayIdx = 0;
   while (1) {
     if (!isdigit(*str) && *str != ' ' && *str != '\0') {
-      mcprintf("\n*** Input traceSeq contains delimiter"
+      printf_highlight(HL_DARKRED, "\n*** Input traceSeq contains delimiter"
                " not in ',' or ' ': %c\n\n", *str);
       mc_stop_model_checking(EXIT_FAILURE);
     }
@@ -60,7 +60,7 @@ static void trace_string_to_int_array(char *str, int *traceArray,
 
     traceArray[traceArrayIdx++] = num;
     if (traceArrayIdx >= traceArrayLen) {
-      mcprintf("\n*** traceSeq string too long;"
+      printf_highlight(HL_YELLOW, "\n*** traceSeq string too long;"
                " Raise size of 'traceSeq' array\n\n");
       mc_stop_model_checking(EXIT_FAILURE);
     }
@@ -95,7 +95,7 @@ static int getNextTraceSeqEntry(int index) {
     if (lastEndOfTraceId < static_cast<int>(traceId) &&
         index < buflen && traceSeq[index] == -1) {
       if (getenv(ENV_VERBOSE)) {
-        mcprintf(
+        printf_highlight(HL_NONE, 
            "**************************************************************\n"
            "*** END OF trace sequence                                    *\n"
            "*** ... continuing beyond trace sequence: At transition # %d%s *\n"
@@ -595,11 +595,11 @@ void
 MCStack::printLivelockResults(int livelockStartIdx, int cycleStartIdx[],
                                int numCycles) const
 {
-  mcprintf("*** POTENTIAL LIVELOCK DETECTED ***\n");
+  printf_highlight(HL_RED, "*** POTENTIAL LIVELOCK DETECTED ***\n");
 
-  mcprintf("THREAD BACKTRACE\n");
+  printf_highlight(HL_NONE, "THREAD BACKTRACE\n");
   for (int i = 0; i <= livelockStartIdx; i++) {
-    mcprintf("  %d. ", i + 1);
+    printf_highlight(HL_NONE, "  %d. ", i + 1);
     this->getTransitionAtIndex(i).print();
   }
 
@@ -607,9 +607,9 @@ MCStack::printLivelockResults(int livelockStartIdx, int cycleStartIdx[],
     int start = cycleStartIdx[c];
     int end = (c + 1 < numCycles) ? cycleStartIdx[c + 1] - 1
                                   : this->transitionStackTop;
-    mcprintf("\nCYCLE %d:\n", c + 1);
+    printf_highlight(HL_NONE, "\nCYCLE %d:\n", c + 1);
     for (int i = start; i <= end; i++) {
-      mcprintf("  %d. ", i + 1);
+      printf_highlight(HL_NONE, "  %d. ", i + 1);
       this->getTransitionAtIndex(i).print();
     }
   }
@@ -1363,9 +1363,9 @@ MCStack::printThreadSchedule() const
 {
   for (int i = 0; i <= this->transitionStackTop; i++) {
     const tid_t tid = this->getTransitionAtIndex(i).getThreadId();
-    mcprintf("%lu, ", tid);
+    printf_highlight(HL_NONE, "%lu, ", tid);
   }
-  mcprintf("\n");
+  printf_highlight(HL_NONE, "\n");
 }
 
 void
@@ -1375,33 +1375,33 @@ MCStack::printDebugProgramState()
   unordered_set<tid_t> enabledThreads = this->getCurrentlyEnabledThreads();
   for (tid_t tid = 0; tid < numThreads; tid++) {
     if (enabledThreads.count(tid)) {
-      mcprintf("E ");
+      printf_highlight(HL_NONE, "E ");
     }
     else {
-      mcprintf("B ");
+      printf_highlight(HL_NONE, "B ");
     }
   }
-  mcprintf("\n");
+  printf_highlight(HL_NONE, "\n");
 }
 
 void
 MCStack::printTransitionStack() const
 {
-  mcprintf("THREAD BACKTRACE\n");
+  printf_highlight(HL_NONE, "THREAD BACKTRACE\n");
   for (int i = 0; i <= this->transitionStackTop; i++) {
-    // mcprintf("#%d %s", i, (i >= 10 ? "" : " "));
-    mcprintf("%s%d. ", (i+1 >= 10 ? "" : " "), i+1);
+    // printf_highlight(HL_NONE, "#%d %s", i, (i >= 10 ? "" : " "));
+    printf_highlight(HL_NONE, "%s%d. ", (i+1 >= 10 ? "" : " "), i+1);
     this->getTransitionAtIndex(i).print();
   }
   MCStack::printThreadSchedule();
-  mcprintf("END\n");
+  printf_highlight(HL_NONE, "END\n");
   mcflush();
 }
 
 void
 MCStack::printNextTransitions() const
 {
-  mcprintf("THREAD PENDING OPERATIONS\n");
+  printf_highlight(HL_NONE, "THREAD PENDING OPERATIONS\n");
   auto numThreads = this->getNumProgramThreads();
   for (uint64_t i = 0; i < numThreads; i++) {
     fflush(stdout);
@@ -1410,7 +1410,7 @@ MCStack::printNextTransitions() const
     int pipefd[2];
     assert(pipe(pipefd) == 0);
     dup2(pipefd[1], 1); // Set stdout to pieefd
-    mcprintf(" %c ", static_cast<int>(i) == traceSeq[traceSeqIdx-1] ? '*' : ' ');
+    printf_highlight(HL_NONE, " %c ", static_cast<int>(i) == traceSeq[traceSeqIdx-1] ? '*' : ' ');
     this->getNextTransitionForThread(i).print();
     fflush(stdout); // Flush to pipefd
     dup2(fd_stdout_orig, 1); // Restore normal stdout
@@ -1433,19 +1433,21 @@ MCStack::printNextTransitions() const
     // Print Enabled, Blocked, or MaxThreadDepth reached:
     if (this->getThreadDataForThread(i).getExecutionDepth() >=
         this->configuration.maxThreadExecutionDepth) {
-      mcprintf(" [ MaxThreadDepth reached (%d) ]\n",
+      printf_highlight(HL_YELLOW, " [ MaxThreadDepth reached (%d) ]\n",
                this->getConfiguration().maxThreadExecutionDepth);
     } else if (dynamic_cast<const MCThreadFinish *>(
                                 &this->getNextTransitionForThread(i))) {
-      mcprintf(" %s\n", "[ Done ]"); // Thread has transition 'exits'.
+      printf_highlight(HL_BLUE, " %s\n", "[ Done ]"); // Thread has transition 'exits'.
     } else {
-      mcprintf(" %s\n",
-               (this->transitionIsEnabled(this->getNextTransitionForThread(i))
-                    ? "[ Enabled ]"
-                    : "[ Blocked ]"));
+
+      if(this->transitionIsEnabled(this->getNextTransitionForThread(i))){
+        printf_highlight(HL_GREEN, " %s\n", "[ Enabled ]");
+      }else{
+        printf_highlight(HL_RED, " %s\n", "[ Blocked ]");
+      }
     }
   }
-  mcprintf("END\n");
+  printf_highlight(HL_NONE, "END\n");
   mcflush();
 }
 

@@ -101,6 +101,6 @@ MCMutexUnlock::toUniqueRep() const
 void
 MCMutexUnlock::print() const
 {
-  mcprintf("thread %lu: pthread_mutex_unlock(mut:%u)\n", this->thread->tid,
+  printf_highlight(HL_NONE, "thread %lu: pthread_mutex_unlock(mut:%u)\n", this->thread->tid,
            countVisibleObjectsOfType(this->mutex->getObjectId()));
 }

@@ -1,0 +1,22 @@
+# Ignore everything under test/ by default (build outputs, test binaries, ...)
+*
+
+# ...but still descend into subdirectories, so the rules below apply there too
+!*/
+
+# Keep this file itself
+!.gitignore
+
+# Source files
+!*.c
+!*.cpp
+!*.h
+!*.hpp
+!*.py
+
+# Build files
+!Makefile
+!CMakeLists.txt
+
+# Docs
+!*README*

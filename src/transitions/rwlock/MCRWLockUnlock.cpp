@@ -86,6 +86,6 @@ MCRWLockUnlock::toUniqueRep() const
 void
 MCRWLockUnlock::print() const
 {
-  mcprintf("thread %lu: pthread_rwlock_unlock(rwl:%u)\n", this->thread->tid,
+  printf_highlight(HL_NONE, "thread %lu: pthread_rwlock_unlock(rwl:%u)\n", this->thread->tid,
            countVisibleObjectsOfType(this->rwlock->getObjectId()));
 }
