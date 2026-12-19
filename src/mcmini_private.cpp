@@ -25,6 +25,8 @@ extern "C" {
 #include <ucontext.h>
 }
 
+#define INIT_MODEL_CK_STR "***** Model checking completed! *****\n"
+
 using namespace std;
 
 MC_THREAD_LOCAL tid_t tid_self = TID_INVALID;
@@ -46,9 +48,12 @@ mc_shared_sem (*trace_sleep_list)[MAX_TOTAL_THREADS_IN_PROGRAM] =
   nullptr;
 sem_t mc_pthread_create_binary_sem;
 
-static char resultString[1000] = "***** Model checking completed! *****\n";
+static char resultString[1000] = INIT_MODEL_CK_STR;
+// Set to 1 once any bug (deadlock, livelock, data race) is added to the summary
+static int has_err_in_summary = 0;
 static void addResult(const char *result) {
   char stats[1000];
+  has_err_in_summary = 1;
   if (strstr(resultString, result) != NULL) {
     result = "  (Other trace numbers (traceId) of bugs exist above;\n"
              "   Use --first-deadlock (-f) to only show first one)\n";
@@ -62,13 +67,12 @@ static void addResult(const char *result) {
   strncat(resultString, stats, sizeof(resultString) - strlen(resultString));
 }
 static void printResults() {
-  if (strcmp(resultString, "***** Model checking completed! *****\n") == 0) {
+  if (!has_err_in_summary) {
     // If we never previously added a conclusion, then this is the default.
     strncat(resultString, "      (NO FAILURE DETECTED)\n",
             sizeof(resultString) - 80);
   }
-  // TODO: Save a has_failure var so we can see whether to use green or none
-  printf_highlight(HL_NONE, resultString);
+  printf_highlight(has_err_in_summary ? HL_RED : HL_GREEN, "%s", resultString);
   printf_highlight(HL_NONE, "Number of traces: %lu\n", traceId);
   printf_highlight(HL_NONE, "Total number of transitions: %lu\n", transitionId);
   auto elapsed_ms = chrono::duration_cast<chrono::milliseconds>(
