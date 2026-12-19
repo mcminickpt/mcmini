@@ -58,13 +58,13 @@ static void addResult(const char *result) {
     result = "  (Other trace numbers (traceId) of bugs exist above;\n"
              "   Use --first-deadlock (-f) to only show first one)\n";
     if (strstr(resultString, result) == NULL) {
-      strncat(resultString, result, sizeof(resultString) - strlen(resultString));
+      strncat(resultString, result, sizeof(resultString) - strlen(resultString) - 1);
     }
     return;
   }
-  strncat(resultString, result, sizeof(resultString) - strlen(resultString));
+  strncat(resultString, result, sizeof(resultString) - strlen(resultString) - 1);
   snprintf(stats, 80, "  (Trace number (traceId): %lu)\n", traceId);
-  strncat(resultString, stats, sizeof(resultString) - strlen(resultString));
+  strncat(resultString, stats, sizeof(resultString) - strlen(resultString) - 1);
 }
 static void printResults() {
   if (!has_err_in_summary) {
