@@ -86,6 +86,12 @@ static void printResults() {
   }
 }
 
+
+// static void print_trace_separator(enum highlight_options style = HL_YELLOW) {
+//   printf_highlight(style,
+//     "\n=============================================\n");
+// }
+
 /*
  * Dynamically updated to control how McMini proceeds with its
  * execution.
@@ -705,6 +711,15 @@ mc_search_dpor_branch_with_thread(const tid_t backtrackThread)
       char *v = getenv(ENV_VERBOSE);
       int verbose = v ? v[0] - '0' : 0;
 
+      // if we have an error trance, the format is very different than the trance without, and it's very hard to separate between:
+      // the normal trace start and end
+      // two continuous error traces.
+      if(!programHasNoErrors){
+        // print_trace_separator();
+        printf_highlight(HL_YELLOW, "\nProgram outputs are shown above. Error detail:\n");
+        printf_highlight(HL_YELLOW, "====== vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv ======\n\n");
+      }
+
       if (hasDeadlock) {
         printf_highlight(HL_RED, "TraceId %lu, *** DEADLOCK DETECTED ***\n", traceId);
         programState->printTransitionStack();
@@ -735,6 +750,12 @@ mc_search_dpor_branch_with_thread(const tid_t backtrackThread)
           printResults();
           mc_exit(EXIT_SUCCESS); // Exit McMini
         }
+      }
+
+
+      if(!programHasNoErrors){
+        // print_trace_separator();
+        printf_highlight(HL_YELLOW, "\n====== ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ======\n\n");
       }
 
       if (programHasNoErrors) {
